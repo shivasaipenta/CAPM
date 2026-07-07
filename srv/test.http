@@ -1,0 +1,86 @@
+
+### read the data
+GET http://localhost:4004/catalogservice
+
+
+###read metadata
+GET http://localhost:4004/catalogservice/$metadata
+
+###read business partner
+GET http://localhost:4004/catalogservice/EmployeeDetails
+
+### Create data
+POST http://localhost:4004/catalogservice/EmployeeDetails
+Content-Type: application/json
+
+{
+      "Currency_code": "USD",
+      "ID": "02BD2137-0890-1EEA-A6C2-BB55C17387FC",
+      "accountNumber": "222222333",
+      "bankId": "510000646",
+      "bankName": "SBI",
+      "email": "ssp.spring@itelo.info",
+      "gender": "F",
+      "language": "E",
+      "loginName": "SPRINGS",
+      "nameFirst": "ssp",
+      "nameInitials": null,
+      "nameLast": "s",
+      "nameMiddle": null,
+      "phone": "+1 224 374 526",
+      "salaryAmount": "958549.00"   
+}
+
+#### Update data
+PATCH  http://localhost:4004/catalogservice/EmployeeDetails/02BD2137-0890-1EEA-A6C2-BB55C17387FC
+Content-Type: application/json
+
+{
+      "Currency_code": "EUR",
+      "bankName": "HDFC",
+      "salaryAmount": "200.00"
+}
+
+#### Delete data
+DELETE http://localhost:4004/catalogservice/EmployeeDetails/02BD2137-0890-1EEA-A6C2-BB55C17387FC
+
+
+### PO ITEMS
+GET http://localhost:4004/catalogservice/PODetails/74867AD200E41EDBA5D8B0C9BA024052?$expand=ITEMS
+
+###
+GET http://localhost:4004/catalogservice/PODetails/74867AD200E41EDBA5D8B0C98DF34052
+
+### instance bounded action
+POST http://localhost:4004/catalogservice/PODetails('74867AD200E41EDBA5D8B0C98DF34052')/CatalogService.increasedPrice
+Content-Type: application/json
+
+{}
+
+
+### instance bounded function
+GET http://localhost:4004/catalogservice/PODetails('74867AD200E41EDBA5D8B0C98DF34052')/CatalogService.largestOrder()
+
+
+###custom action
+POST http://localhost:4004/catalogservice/createEmployee
+Content-Type: application/json
+
+{
+      "accountNumber": "2222223333",
+      "bankId": "510000642",
+      "bankName": "SBH",
+      "email": "ssp.spring@itelo.info",
+      "gender": "F",
+      "language": "E",
+      "loginName": "SSP",
+      "nameFirst": "shivasai",
+      "nameInitials": null,
+      "nameLast": "s",
+      "nameMiddle": null,
+      "phone": "+1 224 374 526",
+      "salaryAmount": "958549.00"   
+}
+
+###custom function
+GET http://localhost:4004/catalogservice/getProducts('EUR')
